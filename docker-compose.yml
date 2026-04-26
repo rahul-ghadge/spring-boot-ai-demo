@@ -1,0 +1,54 @@
+version: '3.9'
+
+services:
+
+  mongodb:
+    image: mongo:7.0
+    container_name: ai-demo-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: spring_boot_ai_demo
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - ai-demo-net
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ai-demo-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - ai-demo-net
+
+  app:
+    build: .
+    container_name: ai-demo-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      SPRING_DATA_MONGODB_HOST: mongodb
+      SPRING_DATA_MONGODB_PORT: 27017
+      SPRING_DATA_MONGODB_DATABASE: spring_boot_ai_demo
+      SPRING_AI_OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      - mongodb
+      - ollama
+    networks:
+      - ai-demo-net
+
+volumes:
+  mongo-data:
+  ollama-data:
+
+networks:
+  ai-demo-net:
+    driver: bridge

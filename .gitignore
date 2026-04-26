@@ -1,0 +1,67 @@
+# ============================================================
+#  .gitignore – Spring Boot AI Demo Application
+# ============================================================
+
+# ── Compiled output ──────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# ── Maven ────────────────────────────────────────────────────
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ── IDE – IntelliJ IDEA ──────────────────────────────────────
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# ── IDE – Eclipse ────────────────────────────────────────────
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# ── IDE – VS Code ────────────────────────────────────────────
+.vscode/
+*.code-workspace
+
+# ── Spring Boot ──────────────────────────────────────────────
+spring-shell.log
+
+# ── Logs ─────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+
+# ── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Sensitive – NEVER commit secrets or API keys ─────────────
+.env
+.env.local
+.env.*.local
+application-local.properties
+application-local.yml
+secrets.properties
+
+# ── Docker ───────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ── Test reports ─────────────────────────────────────────────
+/test-results/
+/surefire-reports/
+
+# ── Node (if any front-end tooling is added) ─────────────────
+node_modules/
+npm-debug.log*
