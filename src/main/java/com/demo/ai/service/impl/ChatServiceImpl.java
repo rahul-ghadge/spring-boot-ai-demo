@@ -33,6 +33,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ChatServiceImpl implements ChatService {
 
+    public static final String ASSISTANT = "assistant";
     private final ChatSessionRepository sessionRepository;
     private final ProviderResolver providerResolver;
 
@@ -63,7 +64,7 @@ public class ChatServiceImpl implements ChatService {
 
         // Persist assistant reply
         session.getTurns().add(ChatSession.ChatTurn.builder()
-                .role("assistant")
+                .role(ASSISTANT)
                 .content(reply)
                 .timestamp(LocalDateTime.now())
                 .build());
@@ -106,7 +107,7 @@ public class ChatServiceImpl implements ChatService {
                 .doOnNext(fullReply::append)
                 .doOnComplete(() -> {
                     session.getTurns().add(ChatSession.ChatTurn.builder()
-                            .role("assistant")
+                            .role(ASSISTANT)
                             .content(fullReply.toString())
                             .timestamp(LocalDateTime.now())
                             .build());
@@ -157,8 +158,7 @@ public class ChatServiceImpl implements ChatService {
     private List<Message> buildMessageHistory(ChatSession session) {
         return session.getTurns().stream()
                 .map(turn -> (Message) switch (turn.getRole()) {
-                    case "user"      -> new UserMessage(turn.getContent());
-                    case "assistant" -> new AssistantMessage(turn.getContent());
+                    case ASSISTANT -> new AssistantMessage(turn.getContent());
                     default          -> new UserMessage(turn.getContent());
                 })
                 .toList();

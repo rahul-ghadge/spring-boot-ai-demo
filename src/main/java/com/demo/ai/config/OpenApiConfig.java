@@ -56,7 +56,7 @@ public class OpenApiConfig {
                 .contact(new Contact()
                         .name("AI Demo Team")
                         .email("team@demo.com")
-                        .url("https://github.com/your-org/spring-boot-ai-demo"))
+                        .url("https://github.com/rahul-ghadge/spring-boot-ai-demo"))
                 .license(new License()
                         .name("Apache 2.0")
                         .url("https://www.apache.org/licenses/LICENSE-2.0"));
